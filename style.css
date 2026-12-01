@@ -1,0 +1,365 @@
+/* Luísa Leitão — portfólio
+   Fundo branco quente. A cor vem dos projetos: cada um tem a sua (rosa do João e Maria,
+   jeans do nado, verde-limão da Barbie, algodão cru da canoagem...), usada em detalhes:
+   manchas que boiam atrás do nome na capa, a borda colorida da ficha e as costuras tracejadas. */
+
+:root {
+  --paper: #fdfcfa;
+  --paper-2: #f6f3ef;
+  --ink: #1a1614;
+  --ink-2: #5c534e;
+  --ink-3: #8a807a;
+  --line: rgb(26 22 20 / 0.14);
+  --stitch: rgb(26 22 20 / 0.22);
+  --c: #ddc9c0;                 /* cor do projeto atual (o JS troca) */
+
+  --font: 'Manrope', system-ui, sans-serif;
+  --gut: clamp(16px, 3vw, 48px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* escala de espaço: 8 16 24 32 48 64 96 */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: clamp(64px, 9vw, 128px);
+
+  --t-small: 0.8125rem;
+  --t-body: clamp(0.95rem, 0.9rem + 0.15vw, 1.05rem);
+  --t-lead: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+  --t-head: clamp(1.4rem, 1rem + 1.5vw, 2.4rem);
+  --t-display: clamp(2.4rem, 1rem + 4.6vw, 6rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--t-body)/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, figure, dl, dd, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+::selection { background: var(--c); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.skip { position: absolute; left: -999px; top: 8px; z-index: 99; background: var(--ink); color: var(--paper); padding: 8px 12px; }
+.skip:focus { left: 8px; }
+
+/* idioma: textos estáticos */
+html[lang="pt-BR"] [lang="en"], html[lang="en"] [lang="pt-BR"] { display: none; }
+
+/* ---------- elementos gráficos ---------- */
+/* manchas (só na capa): gotas de cor dos projetos boiando atrás do nome, como tinta na água */
+.blob {
+  position: absolute; z-index: -1; pointer-events: none;
+  width: clamp(170px, 22vw, 360px); aspect-ratio: 1;
+  background: var(--c); opacity: 0.8; filter: blur(18px); mix-blend-mode: multiply;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  animation: float 11s ease-in-out infinite, morph 7s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes float {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+  25%  { transform: translate(22%, -16%) rotate(35deg) scale(1.12); }
+  50%  { transform: translate(8%, 18%) rotate(80deg) scale(0.9); }
+  75%  { transform: translate(-20%, 6%) rotate(40deg) scale(1.08); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+@keyframes morph {
+  0%   { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+  33%  { border-radius: 70% 30% 46% 54% / 30% 62% 38% 70%; }
+  66%  { border-radius: 33% 67% 58% 42% / 63% 35% 65% 37%; }
+  100% { border-radius: 55% 45% 30% 70% / 45% 70% 30% 55%; }
+}
+
+/* ---------- cabeçalho ---------- */
+.top {
+  position: relative; z-index: 10; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s2);
+  padding: var(--s2) var(--gut);
+  background: color-mix(in oklab, var(--paper) 92%, transparent);
+}
+.wordmark {
+  font-weight: 800; letter-spacing: -0.05em; line-height: 1;
+  font-size: clamp(1.4rem, 1rem + 1.6vw, 2.4rem);
+  text-decoration: none;
+}
+.top nav { display: flex; gap: clamp(16px, 2vw, 32px); align-items: center; font-size: var(--t-small); }
+.top nav a, .lang { text-decoration: none; letter-spacing: 0.02em; }
+.top nav > a:hover, .lang:hover { text-decoration: underline; text-underline-offset: 4px; }
+.lang { font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+
+/* menu Projetos: lista presa ao botão, com número, nome e ano em colunas alinhadas.
+   Abre a partir do canto do botão (origin-aware), linhas em cascata; fecha mais rápido. */
+.drop { position: relative; }
+.drop::after { content: ''; position: absolute; left: -16px; right: -16px; top: 100%; height: 18px; }
+.drop__btn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; letter-spacing: 0.02em; }
+.drop__btn::after { content: ''; display: inline-block; width: 5px; height: 5px; margin-left: 8px; border-right: 1px solid; border-bottom: 1px solid; transform: translateY(-3px) rotate(45deg); transition: transform 200ms var(--ease-out); }
+.drop.is-open .drop__btn::after { transform: translateY(0) rotate(225deg); }
+.drop__list {
+  position: absolute; z-index: 20; top: calc(100% + 18px); right: -16px; width: min(24rem, calc(100vw - 32px));
+  padding: var(--s1) var(--s2); background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 1px 2px rgb(26 22 20 / 0.04), 0 18px 40px -12px rgb(26 22 20 / 0.18);
+  opacity: 0; visibility: hidden; transform: scale(0.96) translateY(-4px); transform-origin: top right;
+  transition: opacity 140ms ease, transform 140ms var(--ease-out), visibility 0s 140ms;
+}
+.drop__list li { opacity: 0; transform: translateY(4px); transition: opacity 100ms ease, transform 100ms ease; }
+.drop__list li + li { border-top: 1px dashed var(--stitch); }
+.drop.is-open .drop__list { opacity: 1; visibility: visible; transform: none; transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out); }
+.drop.is-open .drop__list li { opacity: 1; transform: none; transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out); transition-delay: calc(40ms + var(--i) * 25ms); }
+@media (hover: hover) and (pointer: fine) {
+  .drop:hover .drop__list { opacity: 1; visibility: visible; transform: none; transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out); }
+  .drop:hover .drop__list li { opacity: 1; transform: none; transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out); transition-delay: calc(40ms + var(--i) * 25ms); }
+}
+.top nav .drop__list a {
+  display: grid; grid-template-columns: 2rem 1fr auto; align-items: baseline; gap: var(--s2);
+  padding: 10px 0; text-decoration: none; font-size: var(--t-body);
+}
+.drop__list .n, .drop__list .y { font-size: var(--t-small); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.drop__list .t { transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .drop__list a:hover .t { transform: translateX(4px); }
+  .drop__list a:hover .n { color: var(--ink); }
+}
+
+/* ---------- home: nome grande à esquerda, faixas dos projetos à direita ---------- */
+.home .wordmark { visibility: hidden; }
+.intro {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--s4);
+  height: calc(100svh - var(--top-h, 64px)); min-height: 480px;
+  padding: var(--s1) var(--s1) var(--s1) var(--gut);
+}
+.intro__name { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s3); padding-bottom: var(--s5); }
+.intro__big { font-weight: 800; letter-spacing: -0.055em; line-height: 0.86; font-size: clamp(3.4rem, 1rem + 8vw, 10.5rem); }
+.intro__line { font-size: var(--t-small); color: var(--ink-2); letter-spacing: 0.02em; }
+.blob--a { --c: #e3a6b4; left: -4%; bottom: 22%; }
+.blob--b { --c: #c4dc2f; left: 38%; bottom: 6%; width: clamp(120px, 14vw, 240px); animation-delay: -6s, -4s; animation-duration: 23s, 15s; }
+.blob--c { --c: #5f86b8; left: 26%; bottom: 44%; width: clamp(80px, 9vw, 160px); opacity: 0.55; animation-delay: -12s, -8s; animation-duration: 17s, 11s; }
+
+.reel { display: flex; gap: 4px; height: 100%; min-height: 0; }
+.strip {
+  position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 4px;
+  text-decoration: none; background: color-mix(in oklab, var(--c) 35%, var(--paper));
+  transition: flex-grow 500ms var(--ease);
+}
+.strip.is-open { flex-grow: 5; }
+.strip img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1.06); transition: transform 700ms var(--ease);
+}
+.strip.is-open img { transform: scale(1); }
+@media (hover: hover) and (pointer: fine) { .strip.is-open:hover img { transform: scale(1.04); transition-duration: 1200ms; } }
+/* entrada: as faixas sobem em cascata e a primeira foto abre como uma cortina */
+.js .strip { animation: rise 700ms var(--ease-out) backwards; animation-delay: calc(120ms + var(--i, 0) * 60ms); }
+.js .strip:first-child img { animation: curtain 1300ms var(--ease-io) 200ms backwards; }
+.js .strip:first-child .strip__card { animation: rise 600ms var(--ease-out) 1100ms backwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes curtain { from { clip-path: inset(100% 0 0 0); transform: scale(1.18); } to { clip-path: inset(0); transform: scale(1); } }
+.strip__tab {
+  position: absolute; left: 0; bottom: 0;
+  background: var(--paper); padding: var(--s2) var(--s1);
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-size: var(--t-small); white-space: nowrap; letter-spacing: 0.02em;
+  border-top: 3px solid var(--c);   /* com o giro, vira uma marca de cor na base */
+  transition: opacity 300ms var(--ease);
+}
+.strip.is-open .strip__tab { opacity: 0; }
+.strip__card {
+  position: absolute; left: var(--s2); bottom: var(--s2); max-width: min(30rem, calc(100% - 32px));
+  background: var(--paper); border-radius: 4px; padding: var(--s2) var(--s3) var(--s3);
+  border-left: 4px solid var(--c);
+  opacity: 0; transform: translateY(12px);
+  transition: opacity 300ms var(--ease), transform 500ms var(--ease);
+}
+.strip.is-open .strip__card { opacity: 1; transform: none; transition-delay: 180ms; }
+.strip__card h2 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; font-size: clamp(1.3rem, 1rem + 1vw, 2rem); }
+.strip__card p { margin-top: var(--s1); font-size: var(--t-small); color: var(--ink-2); }
+.strip__card span { display: inline-block; margin-top: var(--s2); font-size: var(--t-small); text-decoration: underline; text-decoration-color: var(--c); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+/* ---------- sobre ---------- */
+.about {
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 var(--gut);
+  padding: var(--s7) var(--gut);
+}
+.about h2 { grid-column: 1 / -1; font-size: var(--t-display); font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; margin-bottom: var(--s6); }
+.about figure { grid-column: 1 / 5; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: var(--paper-2); }
+.about figure img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; transform: scale(1.14); transform-origin: 100% 100%; }
+.about__text { grid-column: 6 / 12; display: grid; gap: var(--s5); align-content: start; }
+.about__text .lead { font-size: var(--t-lead); line-height: 1.5; letter-spacing: -0.01em; max-width: 36em; }
+
+/* fichas: linhas tracejadas, como pesponto */
+.facts { border-top: 1px solid var(--ink); }
+/* ponto de cor do projeto: a ficha começa com uma faixa grossa na cor dele, como etiqueta de tecido */
+.p-meta { border-top: 4px solid var(--c); }
+.facts div, .p-meta div { display: grid; grid-template-columns: 8rem 1fr; gap: var(--s2); padding: 12px 0; border-bottom: 1px dashed var(--stitch); font-size: var(--t-small); line-height: 1.5; }
+.facts dt, .p-meta dt { color: var(--ink-3); }
+
+/* ---------- contato ---------- */
+.contact {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: var(--paper-2); padding: var(--s7) var(--gut);
+}
+.contact h2 { font-size: var(--t-small); font-weight: 600; letter-spacing: 0.02em; color: var(--ink-2); }
+.contact__mail { display: inline-block; margin-top: var(--s2); font-size: var(--t-head); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; text-decoration: none; word-break: break-word; }
+.contact__mail:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.social { display: flex; gap: var(--s2); margin-top: var(--s3); }
+.ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ink); color: var(--ink); transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease-out); }
+.ico svg { width: 20px; height: 20px; }
+.ico:active { transform: scale(0.96); }
+@media (hover: hover) and (pointer: fine) { .ico:hover { background: var(--ink); color: var(--paper); } }
+
+.foot { position: relative; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; padding: var(--s3) var(--gut); font-size: var(--t-small); color: var(--ink-2); }
+
+/* ---------- página de projeto ---------- */
+.p-head {
+  position: relative; isolation: isolate;
+  padding: var(--s7) var(--gut) var(--s6);
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 var(--gut); align-items: start;
+}
+.p-head h1 { grid-column: 1 / -1; font-size: var(--t-display); font-weight: 800; letter-spacing: -0.05em; line-height: 0.92; margin-bottom: var(--s6); text-wrap: balance; max-width: 16ch; }
+.p-meta { grid-column: 1 / 5; }
+.p-text { grid-column: 6 / 12; display: grid; gap: var(--s2); font-size: var(--t-lead); line-height: 1.55; letter-spacing: -0.01em; max-width: 36em; }
+.p-text a { text-underline-offset: 5px; text-decoration-color: var(--c); text-decoration-thickness: 2px; }
+
+.gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s2); padding: 0 var(--gut) var(--s7); align-items: start; }
+.gallery figure { grid-column: span 6; position: relative; width: min(100%, calc((100svh - 2 * var(--gut)) * var(--ar, 1))); justify-self: center; }
+.gallery .full { grid-column: 1 / -1; }
+.gallery .wide { grid-column: span 8; }
+.gallery .tall { grid-column: span 4; }
+.gallery .half { grid-column: span 6; }
+/* quarter: quatro numa linha, todas com a mesma altura */
+.gallery .quarter { grid-column: span 3; width: 100%; }
+.gallery .quarter img, .gallery .quarter video { height: min(70svh, 620px); object-fit: cover; }
+.gallery .quarter.cut { padding: var(--s2) 0 0; }
+.gallery .quarter.cut img { object-fit: contain; height: calc(min(70svh, 620px) - var(--s2)); }
+/* cada imagem cabe inteira na tela, sem rolar */
+.gallery img, .gallery video { width: 100%; height: auto; border-radius: 2px; }
+/* recortes sem fundo: uma base clara na cor do projeto */
+.gallery .cut { background: color-mix(in oklab, var(--c) 14%, var(--paper)); border-radius: 4px; padding: var(--s3) var(--s3) 0; }
+.gallery figcaption { padding-top: var(--s1); font-size: var(--t-small); color: var(--ink-2); }
+.gallery video[data-auto] { cursor: pointer; }
+
+/* próximo projeto: rótulo maior, nome pequeno e uma linha que corre para a direita */
+.next {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; align-items: flex-end; gap: var(--s2);
+  background: color-mix(in oklab, var(--c) 18%, var(--paper));
+  padding: var(--s6) var(--gut); text-decoration: none;
+}
+.next__label { font-size: var(--t-head); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.next__name { position: relative; padding: 0 0 12px; font-size: var(--t-body); color: var(--ink-2); transition: color 200ms; }
+.next__name::after {
+  content: ''; position: absolute; right: 0; bottom: 0; height: 2px; width: clamp(140px, 26vw, 380px);
+  background: linear-gradient(90deg, transparent, var(--ink) 40%);
+  transform: scaleX(0); transform-origin: left; transition: transform 1100ms var(--ease) 250ms;
+}
+.js .next__name.is-in::after, .next__name:not(.reveal)::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) { .next:hover .next__name { color: var(--ink); } }
+
+/* revelação discreta ao rolar */
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 600ms var(--ease), transform 700ms var(--ease); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- celular ---------- */
+@media (max-width: 800px) {
+  .top nav > a { display: none; }
+  .intro { grid-template-columns: 1fr; height: auto; padding: var(--s1); gap: var(--s1); }
+  .intro__name { padding: var(--s5) calc(var(--gut) - 8px) var(--s4); }
+  .blob--a { left: -10%; bottom: 10%; } .blob--b { left: 52%; bottom: 4%; } .blob--c { left: 40%; bottom: 46%; }
+  .reel { flex-direction: column; height: auto; min-height: 0; }
+  .strip, .strip.is-open { flex: none; height: 62svh; }
+  .strip__tab { display: none; }
+  .strip__card { opacity: 1; transform: none; left: var(--s1); right: var(--s1); bottom: var(--s1); max-width: none; padding: var(--s2); }
+  .about, .p-head { grid-template-columns: 1fr; }
+  .about > *, .p-head > * { grid-column: 1 / -1 !important; }
+  .about h2, .p-head h1 { margin-bottom: var(--s4); }
+  .about__text { margin-top: var(--s4); }
+  .p-text { margin-top: var(--s4); }
+  .facts div, .p-meta div { grid-template-columns: 7rem 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; gap: var(--s1); }
+  .gallery figure, .gallery .wide, .gallery .half { grid-column: 1 / -1; }
+  .gallery .tall, .gallery .quarter { grid-column: span 1; }
+  .gallery .quarter img, .gallery .quarter video { height: auto; aspect-ratio: 3 / 4; }
+  .gallery .quarter.cut img { height: auto; aspect-ratio: 3 / 4; }
+  /* no celular, as fotos verticais formam pares do mesmo tamanho (3:4), sem buracos */
+  .gallery .tall:not(.cut) { width: 100%; }
+  .gallery .tall:not(.cut) img, .gallery .tall:not(.cut) video { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; height: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+
+/* ---------- degradê no contato (mescla 2) ---------- */
+:root { --display: 'Imbue', 'Didot', 'Bodoni 72', serif; }
+/* menu só com os nomes */
+.top nav .drop__list a { grid-template-columns: 1fr; }
+/* manchas da capa nas cores dos projetos */
+.blob--a { --c: #e3a6b4; } .blob--b { --c: #c4dc2f; } .blob--c { --c: #5f86b8; }
+/* fonte nova nos títulos e no e-mail */
+.intro__big { font-family: var(--display); font-weight: 400; letter-spacing: -0.02em; line-height: 0.82; font-size: clamp(4rem, 1rem + 10vw, 13rem); font-variation-settings: 'opsz' 100; }
+.strip__card h2 { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; font-size: clamp(1.6rem, 1rem + 1.4vw, 2.6rem); }
+.about h2, .p-head h1 { font-family: var(--display); font-weight: 400; letter-spacing: -0.02em; }
+.contact__mail { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; font-size: clamp(2rem, 1rem + 3.4vw, 4.2rem); line-height: 1; }
+/* faixa de contato: o degradê granulado em movimento só aqui */
+.contact { isolation: isolate; color: #fff; background: #6a3f8f; text-shadow: 0 1px 18px rgb(26 22 20 / 0.25); }
+.contact .field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.contact .grain { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.32; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.contact h2 { color: rgb(255 255 255 / 0.85); }
+.ico { border-color: #fff; color: #fff; }
+@media (hover: hover) and (pointer: fine) { .ico:hover { background: #fff; color: var(--ink); } }
+
+/* ---------- mescla 3 ---------- */
+/* capa sem o menu do cabeçalho: só o botão de idioma, no canto */
+.home .top { display: none; }
+.home .intro { height: 100svh; }
+.lang-solo { position: absolute; z-index: 5; top: max(16px, env(safe-area-inset-top, 0px)); left: var(--gut); background: var(--paper); }
+/* Próximo projeto com o degradê em movimento */
+.next { color: #fff; background: var(--c); text-shadow: 0 1px 18px rgb(26 22 20 / 0.25); }
+.next .field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.next .grain { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.32; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.next__name { color: rgb(255 255 255 / 0.9); }
+.next__name::after { background: linear-gradient(90deg, transparent, #fff 40%); }
+@media (hover: hover) and (pointer: fine) { .next:hover .next__name { color: #fff; } }
+
+/* 3b: faixas fechadas = barras na cor do projeto, com o nome; a foto aparece na faixa aberta */
+.strip { background: var(--c); }
+.strip img { opacity: 0; transition: opacity 400ms var(--ease-out), transform 700ms var(--ease); }
+.strip.is-open img { opacity: 1; }
+.strip__tab { inset: 0; display: flex; align-items: center; justify-content: flex-start; padding: var(--s3) 0; white-space: nowrap; overflow: hidden; background: transparent; color: var(--ink);
+  font-family: var(--display); font-size: clamp(0.95rem, 0.75rem + 0.6vw, 1.35rem); letter-spacing: 0; border-top: 0; }
+.strip:not(.is-open) .strip__tab { opacity: 1; }
+@media (max-width: 800px) { .strip img { opacity: 1; } }
+
+/* ---------- mescla 4 ---------- */
+/* serifada como fonte principal dos títulos: nome no cabeçalho e "Próximo projeto" */
+.wordmark { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.6rem); font-variation-settings: 'opsz' 100; }
+.next__label { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; font-size: clamp(2rem, 1.2rem + 2.6vw, 3.6rem); }
+/* barras: cor menos saturada, com um degradê suave e o mesmo granulado da faixa de contato */
+.strip { background:
+  radial-gradient(120% 60% at 30% 85%, color-mix(in oklab, var(--c) 70%, #fff) 0%, transparent 70%),
+  linear-gradient(180deg, color-mix(in oklab, var(--c) 45%, #f3efea) 0%, color-mix(in oklab, var(--c) 62%, #f3efea) 100%); }
+.strip::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.38; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); transition: opacity 400ms var(--ease-out); }
+.strip.is-open::after { opacity: 0; }
+/* linha leve entre a capa (nome e projetos) e o Sobre */
+.home .about { border-top: 1px solid var(--line); }
+
+/* ---------- correções do celular (capa) ---------- */
+@media (max-width: 800px) {
+  /* a capa cresce com o conteúdo; antes ficava presa em uma tela e as faixas passavam por cima do Sobre */
+  .home .intro { height: auto; min-height: 0; overflow: visible; }
+  /* espaço para o botão EN não ficar em cima do nome */
+  .home .intro__name { padding-top: 72px; }
+  .lang-solo { top: 16px; left: 16px; }
+  /* faixas mais baixas, para a lista de projetos não ficar comprida demais */
+  .strip, .strip.is-open { height: 52svh; }
+  .strip__card { padding: 12px 14px 14px; }
+  .strip__card h2 { font-size: 1.6rem; }
+  .home .about { margin-top: var(--s4); }
+}
