@@ -28,10 +28,21 @@
   const clara = (hex) => { const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return false; const n = parseInt(m[1], 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255 > 0.6; };
 
   /* ---------- home: acordeão ---------- */
+  // A faixa recorta a foto (object-fit: cover). Numa faixa alta, quem define a nitidez é a altura:
+  // a largura que a foto ocupa de verdade é a maior entre a largura da faixa aberta e altura × proporção da foto.
+  const CAPAS = window.CAPAS || {};
+  const larguraCapa = (el, src) => {
+    const mobile = matchMedia('(max-width: 800px)').matches;
+    const r = el.getBoundingClientRect();
+    const larg = mobile ? (r.width || innerWidth) : (r.width || innerWidth) * 0.6; // faixa aberta ≈ metade do reel
+    const alt = mobile ? innerHeight * 0.62 : (r.height || innerHeight * 0.9);
+    const d = CAPAS[src]; const prop = d ? d[0] / d[1] : 1;
+    return Math.ceil(Math.max(larg, alt * prop) * 1.05) + 'px'; // 1.05: o zoom de 4% ao passar o mouse
+  };
   function renderReel(el) {
     el.innerHTML = projetos.map((p, i) => `
       <a class="strip${i === 0 ? ' is-open' : ''}" href="/projetos/${p.slug}" style="--c:${p.cor || '#ddc9c0'}; --i:${i}">
-        <img src="${p.capa}"${srcset(p.capa, 0, '(max-width: 800px) 100vw, 40vw')} alt="" ${i === 0 ? 'fetchpriority="high"' : (i < 3 ? '' : 'loading="lazy"')} style="object-position:${p.capaPosicao || 'center'}">
+        <img src="${p.capa}"${srcset(p.capa, (CAPAS[p.capa] || [])[0], larguraCapa(el, p.capa))} alt="" ${i === 0 ? 'fetchpriority="high"' : (i < 3 ? '' : 'loading="lazy"')} style="object-position:${p.capaPosicao || 'center'}">
         <span class="strip__tab" aria-hidden="true">${esc(t(p.titulo))}</span>
         <span class="strip__card">
           <h2>${esc(t(p.titulo))}</h2>
@@ -44,6 +55,12 @@
     strips.forEach((s) => {
       s.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') open(s); });
       s.addEventListener('focus', () => open(s));
+    });
+    // janela mudou de tamanho (ou celular girou): recalcula a largura de cada capa
+    let tr = 0;
+    addEventListener('resize', () => {
+      clearTimeout(tr);
+      tr = setTimeout(() => strips.forEach((s, i) => { const img = $('img', s); if (img.hasAttribute('sizes')) img.sizes = larguraCapa(el, projetos[i].capa); }), 200);
     });
   }
 

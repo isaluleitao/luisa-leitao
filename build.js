@@ -29,7 +29,23 @@ const variantes = {};
   }
 })(path.join(ROOT, 'assets', 'img'));
 for (const k of Object.keys(variantes)) variantes[k].sort((a, b) => a - b);
-fs.writeFileSync(path.join(ROOT, 'variantes.js'), '// gerado por build.js\nwindow.VARIANTES = ' + JSON.stringify(variantes) + ';\n');
+// largura e altura de cada foto de capa (lidas do cabeçalho do .webp): a capa precisa saber o tamanho do original
+// para escolher a versão certa, porque a faixa recorta a foto pela altura
+const tamanhoWebp = (file) => {
+  const b = fs.readFileSync(file);
+  if (b.toString('ascii', 0, 4) !== 'RIFF' || b.toString('ascii', 8, 12) !== 'WEBP') return null;
+  const tipo = b.toString('ascii', 12, 16);
+  if (tipo === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (tipo === 'VP8L') { const n = b.readUInt32LE(21); return [1 + (n & 0x3fff), 1 + ((n >> 14) & 0x3fff)]; }
+  if (tipo === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  return null;
+};
+const capas = {};
+for (const p of projetos) {
+  const f = p.capa && path.join(ROOT, p.capa);
+  if (f && /\.webp$/.test(f) && fs.existsSync(f)) { const t = tamanhoWebp(f); if (t) capas[p.capa] = t; }
+}
+fs.writeFileSync(path.join(ROOT, 'variantes.js'), '// gerado por build.js\nwindow.VARIANTES = ' + JSON.stringify(variantes) + ';\nwindow.CAPAS = ' + JSON.stringify(capas) + ';\n');
 
 // 2. páginas de projeto
 const modelo = fs.readFileSync(path.join(ROOT, 'projeto.html'), 'utf8');
