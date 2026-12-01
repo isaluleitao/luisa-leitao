@@ -67,11 +67,11 @@ window.PROJETOS = [
     capa: '/assets/img/nado/01.webp', capaPosicao: '50% 40%',
     texto: {
       pt: [
-        'Realizamos esse projeto de upcycling com retalhos de jeans que seriam descartados. Com inspiração no nado artístico, criamos duas peças: um quimono, remetendo aos roupões usados pelas atletas, feito inteiramente com tiras de jeans; e um macaquinho inspirado nas roupas de banho dos anos 1940, quando a prática foi oficializada como esporte, com um desenho de retalhos que cria a ilusão de um maiô cavado.',
+        'Fizemos este projeto de upcycling com retalhos de jeans que seriam descartados. Com inspiração no nado artístico, criamos duas peças. A primeira é um quimono feito inteiramente com tiras de jeans, que remete aos roupões usados pelas atletas. A segunda é um macaquinho inspirado nas roupas de banho dos anos 1940, quando a prática virou esporte oficial, com um desenho de retalhos que cria a ilusão de um maiô cavado.',
         'As formas geométricas remetem às formações das atletas na água.',
       ],
       en: [
-        'We made this upcycling project from denim scraps that were headed for the bin. Inspired by artistic swimming, we created two pieces: a kimono, recalling the robes athletes wear, made entirely of denim strips; and a playsuit inspired by 1940s swimwear, when the practice became an official sport, with a patchwork design that creates the illusion of a high-cut swimsuit.',
+        'We made this upcycling project from denim scraps that were headed for the bin. Inspired by artistic swimming, we created two pieces. The first is a kimono made entirely of denim strips, recalling the robes athletes wear. The second is a playsuit inspired by 1940s swimwear, when the practice became an official sport, with a patchwork design that creates the illusion of a high-cut swimsuit.',
         'The geometric shapes echo the swimmers\' formations in the water.',
       ],
     },
@@ -93,7 +93,7 @@ window.PROJETOS = [
     capa: '/assets/img/tubaroes/01.webp', capaPosicao: '62% 50%',
     texto: {
       pt: [
-        'Nesse look inspirado na animação O Espanta Tubarões, unimos a alfaiataria dos ternos dos tubarões mafiosos ao estilo despojado do Oscar, o peixe protagonista, com a modelagem e o uso de moletom.',
+        'Neste look inspirado na animação O Espanta Tubarões, unimos a alfaiataria dos ternos dos tubarões mafiosos ao estilo despojado do Oscar, o peixe protagonista, com a modelagem e o uso de moletom.',
         'A gola espetada remete aos dentes do tubarão, e um colar de camarão posicionado como se estivesse sendo engolido completa o styling.',
       ],
       en: [
@@ -178,7 +178,7 @@ window.PROJETOS = [
     texto: {
       pt: [
         'Quatro dias no ateliê do estilista Jum Nakao, em São Paulo, estudando modelagem, a técnica da segunda pele e o volume do tecido sobre o manequim.',
-        'Saí de lá com uma série de exercícios em algodão cru, tricoline e outros materiais estruturantes e com outro jeito de olhar o corpo e pensar modelagem.',
+        'Saí de lá com uma série de exercícios em algodão cru, tricoline e outros materiais estruturantes, e com outro jeito de olhar o corpo e pensar modelagem.',
       ],
       en: [
         'Four days in the São Paulo studio of designer Jum Nakao, studying patternmaking, the second-skin technique and how fabric builds volume on the dress form.',
