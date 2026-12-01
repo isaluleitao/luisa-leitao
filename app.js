@@ -15,12 +15,23 @@
   // texto de um campo que pode ser {pt, en} ou uma string só
   const t = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? (v[lang] ?? v.pt) : v) ?? '';
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  // versões menores das fotos (geradas por foto: nome-600.webp e nome-1200.webp); variantes.js lista as que existem
+  const VAR = window.VARIANTES || {};
+  const srcset = (src, w, sizes) => {
+    const ws = VAR[src]; if (!ws || !ws.length) return '';
+    const base = src.replace(/\.webp$/, '');
+    const s = ws.map((x) => `${base}-${x}.webp ${x}w`);
+    if (w) s.push(`${src} ${w}w`);
+    return ` srcset="${s.join(', ')}" sizes="${sizes}"`;
+  };
+  // cor clara pede texto escuro por cima
+  const clara = (hex) => { const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return false; const n = parseInt(m[1], 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255 > 0.6; };
 
   /* ---------- home: acordeão ---------- */
   function renderReel(el) {
     el.innerHTML = projetos.map((p, i) => `
       <a class="strip${i === 0 ? ' is-open' : ''}" href="/projetos/${p.slug}" style="--c:${p.cor || '#ddc9c0'}; --i:${i}">
-        <img src="${p.capa}" alt="" ${i < 3 ? '' : 'loading="lazy"'} style="object-position:${p.capaPosicao || 'center'}">
+        <img src="${p.capa}"${srcset(p.capa, 0, '(max-width: 800px) 100vw, 40vw')} alt="" ${i === 0 ? 'fetchpriority="high"' : (i < 3 ? '' : 'loading="lazy"')} style="object-position:${p.capaPosicao || 'center'}">
         <span class="strip__tab" aria-hidden="true">${esc(t(p.titulo))}</span>
         <span class="strip__card">
           <h2>${esc(t(p.titulo))}</h2>
@@ -49,7 +60,8 @@
         : `muted autoplay loop playsinline preload="metadata" data-auto`;
       return `<figure class="${cls} reveal"${ar}><video src="${m.src}" poster="${m.poster || ''}" ${attrs} aria-label="${alt}" width="${m.w || ''}" height="${m.h || ''}"></video>${cap}</figure>`;
     }
-    return `<figure class="${cls} reveal"${ar}><img src="${m.src}" alt="${alt}" loading="lazy" width="${m.w || ''}" height="${m.h || ''}">${cap}</figure>`;
+    const sz = { full: '100vw', wide: '(max-width: 800px) 100vw, 66vw', half: '(max-width: 800px) 100vw, 50vw', quarter: '(max-width: 800px) 50vw, 25vw' }[m.forma] || '(max-width: 800px) 50vw, 33vw';
+    return `<figure class="${cls} reveal"${ar}><img src="${m.src}"${srcset(m.src, m.w, sz)} alt="${alt}" loading="lazy" width="${m.w || ''}" height="${m.h || ''}">${cap}</figure>`;
   }
 
   // cada projeto abre do topo (o navegador às vezes guarda a rolagem da página anterior)
@@ -59,7 +71,13 @@
     const slug = location.pathname.split('/').filter(Boolean).pop() === 'projeto.html'
       ? new URLSearchParams(location.search).get('p')
       : location.pathname.split('/').filter(Boolean).pop();
-    const i = Math.max(0, projetos.findIndex((p) => p.slug === slug));
+    const i = projetos.findIndex((p) => p.slug === slug);
+    if (i < 0) {
+      // endereço de projeto que não existe
+      document.title = lang === 'pt' ? 'Página não encontrada · Luísa Leitão' : 'Page not found · Luísa Leitão';
+      main.innerHTML = `<section class="nf"><h1>${lang === 'pt' ? 'Página não encontrada' : 'Page not found'}</h1><p><a href="/">${lang === 'pt' ? 'Voltar para a capa' : 'Back to the home page'}</a></p></section>`;
+      return;
+    }
     const p = projetos[i];
     const next = projetos[(i + 1) % projetos.length];
     const L = lang === 'pt'
@@ -79,7 +97,7 @@
         </header>
         <div class="gallery">${p.midia.map(media).join('')}</div>
       </article>
-      <a class="next" href="/projetos/${next.slug}" style="--c:${next.cor || '#ddc9c0'}"><canvas class="field" aria-hidden="true"></canvas><span class="grain" aria-hidden="true"></span><span class="next__label">${L.prox}</span><span class="next__name reveal">${esc(t(next.titulo))}</span></a>`;
+      <a class="next${clara(next.cor) ? ' next--claro' : ''}" href="/projetos/${next.slug}" style="--c:${next.cor || '#ddc9c0'}"><canvas class="field" aria-hidden="true"></canvas><span class="grain" aria-hidden="true"></span><span class="next__label">${L.prox}</span><span class="next__name reveal">${esc(t(next.titulo))}</span></a>`;
   }
 
   /* ---------- montar ---------- */

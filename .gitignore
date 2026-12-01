@@ -8,3 +8,8 @@ assets/img/joao-maria/11.webp
 assets/img/joao-maria/12.webp
 assets/img/jum-nakao/02.webp
 assets/img/nado/02.webp
+
+# gerados por build.js em toda publicação
+projetos/
+sitemap.xml
+variantes.js

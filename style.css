@@ -1,3 +1,7 @@
+/* fontes no próprio site (Imbue e Manrope, licença OFL), sem depender do Google Fonts */
+@font-face { font-family: 'Imbue'; src: url('/assets/fonts/imbue-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('/assets/fonts/manrope-latin.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+
 /* Luísa Leitão — portfólio
    Fundo branco quente. A cor vem dos projetos: cada um tem a sua (rosa do João e Maria,
    jeans do nado, verde-limão da Barbie, algodão cru da canoagem...), usada em detalhes:
@@ -8,7 +12,7 @@
   --paper-2: #f6f3ef;
   --ink: #1a1614;
   --ink-2: #5c534e;
-  --ink-3: #8a807a;
+  --ink-3: #6e655f;   /* cinza dos rótulos: contraste 5.6:1 no fundo branco */
   --line: rgb(26 22 20 / 0.14);
   --stitch: rgb(26 22 20 / 0.22);
   --c: #ddc9c0;                 /* cor do projeto atual (o JS troca) */
@@ -363,3 +367,19 @@ html[lang="pt-BR"] [lang="en"], html[lang="en"] [lang="pt-BR"] { display: none; 
   .strip__card h2 { font-size: 1.6rem; }
   .home .about { margin-top: var(--s4); }
 }
+
+/* ---------- correções da revisão técnica ---------- */
+/* texto só para leitores de tela */
+.skip-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* o nome da capa agora é o título principal (h1): mantém o visual do parágrafo antigo */
+.intro__big { margin: 0; }
+/* Próximo projeto em cor clara: texto escuro */
+.next.next--claro { color: var(--ink); text-shadow: none; }
+.next.next--claro .next__name { color: var(--ink-2); }
+.next.next--claro .next__name::after { background: linear-gradient(90deg, transparent, var(--ink) 40%); }
+@media (hover: hover) and (pointer: fine) { .next.next--claro:hover .next__name { color: var(--ink); } }
+/* menos vão branco entre as fotos e o Próximo projeto */
+.gallery { padding-bottom: var(--s5); }
+/* página de projeto não encontrado */
+.nf { padding: var(--s7) var(--gut); display: grid; gap: var(--s3); max-width: 40rem; }
+.nf h1 { font-family: var(--display); font-weight: 400; font-size: var(--t-display); line-height: 0.95; }
