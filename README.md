@@ -1,10 +1,10 @@
 # Luísa Leitão · portfólio de moda
 
-Site: https://luisa-leitao.vercel.app
+Site: https://luisaleitao.vercel.app
 
 Portfólio de Luísa Leitão, estudante de design de moda no Rio de Janeiro. Sete projetos com fotos, vídeos e texto em português e inglês.
 
-Cada alteração salva aqui no GitHub vai para o site sozinha, em mais ou menos um minuto (a Vercel publica a partir da branch `main`).
+Cada alteração salva aqui no GitHub vai para o site sozinha, em mais ou menos um minuto (a Vercel da conta da Luísa publica a partir da branch `main`). O endereço antigo, luisa-leitao.vercel.app, redireciona para o novo.
 
 ## Como editar um projeto
 
