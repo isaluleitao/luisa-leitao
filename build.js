@@ -58,7 +58,7 @@ for (const p of projetos) {
   const url = `${SITE}/projetos/${p.slug}`;
   const titulo = `${p.titulo.pt} · Luísa Leitão`;
   // imagem de compartilhamento em JPG 1200x630 (assets/og/<slug>.jpg); sem ela, usa a geral
-  const capa = fs.existsSync(path.join(ROOT, 'assets', 'og', `${p.slug}.jpg`)) ? `${SITE}/assets/og/${p.slug}.jpg` : `${SITE}/assets/og.jpg`;
+  const capa = fs.existsSync(path.join(ROOT, 'assets', 'og', `${p.slug}.jpg`)) ? `${SITE}/assets/og/${p.slug}.jpg` : `${SITE}/assets/og.jpg?v=2`;
   const head = [
     `<title>${esc(titulo)}</title>`,
     `<meta name="description" content="${esc(resumo(p))}">`,
