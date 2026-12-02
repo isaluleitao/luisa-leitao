@@ -198,18 +198,18 @@ window.PROJETOS = [
     cor: '#8a4fb0',
     titulo: { pt: 'Customização de abadás', en: 'Carnival abadá customisation' },
     ano: '2026',
-    area: { pt: 'Experiência na Purin', en: 'Work at Purin' },
+    area: { pt: 'Purin e encomenda própria', en: 'Purin and a private commission' },
     equipe: '',
     creditos: '',
     capa: '/assets/img/abadas/01.webp', capaPosicao: '50% 40%',
     texto: {
       pt: [
-        'Abadás de carnaval customizados no credenciamento do camarote Folia Tropical, da Sapucaí, no carnaval do Rio, em parceria com a Purin. Com cola de contato, paetês, fitas e outros materiais, damos outra cara às camisetas padronizadas.',
-        'No mesmo carnaval, fiz a customização de alguns abadás do camarote Nosso sob encomenda, desta vez alterando completamente sua modelagem.',
+        'Abadás de carnaval customizados no credenciamento do camarote Folia Tropical, da Sapucaí, no carnaval do Rio, pela Purin. Com cola de contato, paetês, fitas e outros materiais, damos outra cara às camisetas padronizadas.',
+        'No mesmo carnaval, por conta própria, customizei sob encomenda alguns abadás do camarote Nosso, desta vez alterando completamente a modelagem.',
       ],
       en: [
-        'Carnival abadás customised at the check-in of the Folia Tropical box at the Sambadrome, during Rio\'s carnival, in partnership with Purin. With contact glue, sequins, ribbons and other materials, we give the standard T-shirts a new look.',
-        'At the same carnival I customised some abadás for the Nosso box on commission, this time changing their pattern completely.',
+        'Carnival abadás customised at the check-in of the Folia Tropical box at the Sambadrome, during Rio\'s carnival, working with Purin. With contact glue, sequins, ribbons and other materials, we give the standard T-shirts a new look.',
+        'At the same carnival, working on my own, I customised some abadás for the Nosso box on commission, this time changing their pattern completely.',
       ],
     },
     midia: [
